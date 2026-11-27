@@ -1,0 +1,10 @@
+{
+  "Group": "Rugreb",
+  "Name": "RugrebBiomes",
+  "Version": "0.1.0",
+  "Description": "Neue Biome fuer Hytale Worldgen V2 (in Entwicklung).",
+  "Authors": [
+    { "Name": "TheRugreb" }
+  ],
+  "IncludesAssetPack": true
+}

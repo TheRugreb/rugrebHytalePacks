@@ -4,9 +4,11 @@
 
 Dieses Repository bereitet den Windows-/IntelliJ-Workflow vor. Es ist noch
 kein funktionsfaehiges Worldgen-V2-Pack: Biome, Generator-Verknuepfungen und
-ein Test im Spiel fehlen. Auch das Manifest muss gegen die installierte
-Hytale-Version geprueft werden. Die aktuelle offizielle Dokumentation war
-bei der Vorbereitung aus der Cloud nicht erreichbar.
+ein Test im Spiel fehlen. Die auf HytaleModding bereitgestellte offizielle
+Dokumentation konnte inzwischen ueber GitHub geprueft werden; siehe
+[Worldgen-V2-Workflow und Beispiel beschaffen](WORLDGEN-V2.md).
+Die Kompatibilitaet mit deiner installierten Spielversion muss im Spiel
+geprueft werden.
 
 ## Pack vervollstaendigen
 
@@ -80,6 +82,51 @@ Alte Dateien verschwinden beim Austausch des kompletten ZIPs automatisch.
    Vorhandene Chunks eignen sich nicht als Nachweis fuer neue Generierung.
 
 Das Installationsskript prueft keine Worldgen-Semantik; ein erfolgreicher
-Kopiervorgang ersetzt keinen Test im Spiel. Hot Reload wird nicht vorausgesetzt.
+Kopiervorgang ersetzt keinen Test im Spiel. Der dokumentierte Node-Editor-
+Workflow bietet mit `/viewport --radius 5` eine Live-Vorschau in einer
+HytaleGenerator-Instanz. Der Austausch eines ZIPs durch unser Skript ist
+damit nicht gleichzusetzen.
 Fuer lokale Tests ist kein Commit/Push erforderlich. Aenderungen aus der Cloud
 muessen zuerst per Git auf den Windows-PC uebertragen werden.
+
+## Aenderungen aus Hytale importieren
+
+Nach Git Pull steht die Run-Konfiguration **Hytale-Pack importieren** bereit.
+Sie liest standardmaessig den entpackten Pack-Ordner
+`.local/import/RugrebBiomes` im Repository. Dort muss `manifest.json` direkt
+liegen, mit `Group: Rugreb` und `Name: RugrebBiomes`.
+
+Alternativ einmal unter **Run > Edit Configurations > Script options** den
+tatsaechlichen Bearbeitungsordner aus deiner Testwelt eintragen:
+
+```text
+-SourceDirectory "C:\Users\DEINNAME\AppData\Roaming\Hytale\UserData\Saves\DEINE-WELT\mods\DEIN-PACK-ORDNER"
+```
+
+Der konkrete Welt- und Pack-Ordner muss im Explorer nachgesehen werden.
+Das Skript waehlt nicht automatisch eine Welt oder ein installiertes ZIP.
+Der Asset Editor speichert neu erstellte Packs laut Dokumentation unter
+`UserData/Saves/<Welt>/mods`, nicht automatisch unter `UserData/Mods`.
+
+1. Im Editor speichern; waehrend des Imports keine weiteren Aenderungen speichern.
+2. Fuer eine Vorschau `-WhatIf` in den Script options ergaenzen und Run druecken.
+3. `-WhatIf` entfernen und erneut starten, um die angezeigten Dateien zu importieren.
+4. Unterschiede in IntelliJ pruefen, committen und pushen. Erst dann sind sie
+   auf GitHub und fuer die Cloud-Arbeitskopie abrufbar.
+
+Der Import uebernimmt neue/geaenderte Dateien aus `Server` und `Common`,
+prueft JSON-Syntax und sichert vorher das gesamte bisherige Pack unter
+`.local/backups/import-<ID>/RugrebBiomes`. BSON und andere Binaerdateien
+bleiben unveraendert. Das Manifest bleibt bewusst im Repository erhalten;
+Manifest-Aenderungen separat vergleichen. In der Quelle geloeschte Assets
+werden lokal nicht automatisch geloescht: Loeschungen und Umbenennungen
+in IntelliJ nachziehen. Der Import ist keine beidseitige Synchronisation
+und fuehrt keinen automatischen Merge paralleler Bearbeitungen durch.
+
+ZIP-Exporte zuerst in einen eigenen Ordner entpacken. Fuer fremde
+Beispiel-Packs die Anleitung in WORLDGEN-V2.md befolgen; nicht einfach ihre
+Identitaet aendern und in RugrebBiomes importieren.
+
+Automatisierte Importtests (Python 3 und PowerShell 7 erforderlich):
+`python -m unittest discover -s tests -v`. Optional setzt `PWSH` den Pfad
+zur PowerShell-Datei. IntelliJ und Hytale selbst werden damit nicht getestet.

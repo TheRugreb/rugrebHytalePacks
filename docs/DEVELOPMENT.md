@@ -27,7 +27,19 @@ bei der Vorbereitung aus der Cloud nicht erreichbar.
 Repository lokal klonen und als Projekt oeffnen. PowerShell 5.1 (Windows)
 oder PowerShell 7 verwenden. Kein JDK fuer diesen Kopier-/Pack-Workflow noetig.
 
-Unter **Settings > Tools > External Tools > +** eintragen:
+Die gemeinsame Run-Konfiguration unter `.run` wird mit dem Repository
+geliefert. In IntelliJ oben **Hytale-Pack installieren** auswaehlen und **Run**
+druecken. Dafuer muss das **Shell Script**-Plugin aktiviert sein und
+`powershell.exe` ueber den Windows-PATH erreichbar sein.
+
+Das Skript ermittelt den Standardordner zur Laufzeit aus der Windows-Variable
+`APPDATA`: `%APPDATA%\Hytale\UserData\Mods`. Der Ordner muss existieren;
+sein Vorhandensein auf deinem PC wurde hier nicht geprueft.
+Bei einem anderen Datenordner unter **Run > Edit Configurations > Script options**
+`-ModsDirectory "D:\Dein\Hytale\Mods"` eintragen. Fuer eine Vorschau dort
+zusaetzlich `-WhatIf` eintragen. Es wird keine globale Ausfuehrungsrichtlinie geaendert.
+
+Optional kannst du stattdessen unter **Settings > Tools > External Tools > +** eintragen:
 
 | Feld | Wert |
 | --- | --- |

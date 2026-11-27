@@ -1,12 +1,18 @@
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
-    [Parameter(Mandatory = $true)]
     [ValidateNotNullOrEmpty()]
     [string]$ModsDirectory
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+if (-not $PSBoundParameters.ContainsKey('ModsDirectory')) {
+    if ([string]::IsNullOrWhiteSpace($env:APPDATA)) {
+        throw 'APPDATA is not set. Specify -ModsDirectory explicitly.'
+    }
+    $ModsDirectory = Join-Path $env:APPDATA 'Hytale\UserData\Mods'
+}
 
 # Compatible with Windows PowerShell 5.1 and PowerShell 7.
 $repoRoot = Split-Path -Parent $PSScriptRoot
